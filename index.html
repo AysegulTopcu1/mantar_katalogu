@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mantar Kataloğu</title>
+<meta name="description" content="Fotoğraflı dijital mantar kataloğu: türler, görseller ve tanımlayıcı bilgiler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust">
+  <div class="kap">
+    <p class="ust-etiket">Dijital Katalog</p>
+    <h1>Mantar Kataloğu</h1>
+    <p class="ust-aciklama">Doğada fotoğraflanmış <strong id="tur-sayisi">0</strong> mantar türü. Bir türün adına tıklayarak fotoğraflarını ve ayrıntılı bilgilerini görebilirsiniz.</p>
+    <div class="arac-cubugu">
+      <label class="arama">
+        <span class="gizli">Ara</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="arama" type="search" placeholder="Latince veya Türkçe ad ara…" autocomplete="off">
+      </label>
+      <div class="filtreler" id="filtreler" role="group" aria-label="Duruma göre filtrele"></div>
+    </div>
+  </div>
+</header>
+
+<main class="kap">
+  <div id="izgara" class="izgara"></div>
+  <p id="bos" class="bos" hidden>Aramanızla eşleşen tür bulunamadı.</p>
+</main>
+
+<footer class="alt">
+  <div class="kap">
+    <p><strong>Uyarı:</strong> Bu katalog eğitim amaçlıdır. Yabani mantarları yalnızca fotoğraf veya yazılı tarife bakarak tanımlayıp tüketmeyin. Mantar zehirlenmesi şüphesinde <strong>114 Ulusal Zehir Danışma Merkezi</strong>'ni veya <strong>112</strong>'yi arayın.</p>
+  </div>
+</footer>
+
+<dialog id="pencere" class="pencere" aria-labelledby="p-ad">
+  <div class="p-ust">
+    <button class="dugme-ikon" id="p-onceki-tur" aria-label="Önceki tür" title="Önceki tür">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <span id="p-sira" class="p-sira"></span>
+    <button class="dugme-ikon" id="p-sonraki-tur" aria-label="Sonraki tür" title="Sonraki tür">
+      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+    <button class="dugme-ikon kapat" id="p-kapat" aria-label="Kapat" title="Kapat (Esc)">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="p-govde">
+    <section class="galeri" aria-label="Görseller">
+      <div class="galeri-ana">
+        <img id="g-ana" alt="">
+        <button class="galeri-ok sol" id="g-onceki" aria-label="Önceki görsel"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="galeri-ok sag" id="g-sonraki" aria-label="Sonraki görsel"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <span class="galeri-sayac" id="g-sayac"></span>
+      </div>
+      <div class="galeri-kucukler" id="g-kucukler"></div>
+    </section>
+    <aside class="bilgi">
+      <span id="p-durum" class="rozet"></span>
+      <h2 id="p-ad"></h2>
+      <p id="p-tr" class="p-tr"></p>
+      <p class="p-familya">Familya: <span id="p-familya"></span></p>
+      <p id="p-genel" class="p-genel"></p>
+      <dl class="ozellikler" id="p-ozellikler"></dl>
+      <div class="not-kutu" id="p-not-kutu">
+        <h3>Önemli not</h3>
+        <p id="p-not"></p>
+      </div>
+    </aside>
+  </div>
+</dialog>
+
+<script src="veri.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>
